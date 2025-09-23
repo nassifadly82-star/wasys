@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خطأ - WaSys</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .error-animation {
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen flex items-center justify-center p-4">
+    <div class="max-w-md w-full bg-white rounded-2xl shadow-2xl p-8 text-center">
+        <!-- Error Icon -->
+        <div class="error-animation mb-6">
+            <div class="w-20 h-20 mx-auto bg-red-100 rounded-full flex items-center justify-center">
+                <svg class="w-10 h-10 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"/>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Error Title -->
+        <h1 class="text-2xl font-bold text-gray-800 mb-4">
+            عذراً، حدث خطأ!
+        </h1>
+
+        <!-- Error Message -->
+        <p class="text-gray-600 mb-6 leading-relaxed">
+            حدث خطأ غير متوقع. يرجى المحاولة مرة أخرى أو الاتصال بالدعم الفني إذا استمر المشكلة.
+        </p>
+
+        <!-- Error Code -->
+        <div class="bg-gray-50 rounded-lg p-4 mb-6">
+            <p class="text-sm text-gray-500 mb-1">رمز الخطأ:</p>
+            <p class="text-lg font-mono text-gray-800" id="errorCode">500</p>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="space-y-3">
+            <button onclick="goHome()" 
+                    class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition duration-300 transform hover:scale-105">
+                <svg class="w-5 h-5 inline-block ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                </svg>
+                العودة للصفحة الرئيسية
+            </button>
+
+            <button onclick="goBack()" 
+                    class="w-full bg-gray-600 hover:bg-gray-700 text-white font-semibold py-3 px-6 rounded-lg transition duration-300">
+                <svg class="w-5 h-5 inline-block ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                </svg>
+                العودة للخلف
+            </button>
+
+            <button onclick="reloadPage()" 
+                    class="w-full border-2 border-blue-600 text-blue-600 hover:bg-blue-50 font-semibold py-3 px-6 rounded-lg transition duration-300">
+                <svg class="w-5 h-5 inline-block ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                </svg>
+                إعادة تحميل الصفحة
+            </button>
+        </div>
+
+        <!-- Support Info -->
+        <div class="mt-8 pt-6 border-t border-gray-200">
+            <p class="text-sm text-gray-500 mb-2">تحتاج مساعدة؟</p>
+            <div class="flex justify-center space-x-4 space-x-reverse">
+                <a href="mailto:support@21st-mgmt.com" 
+                   class="text-blue-600 hover:text-blue-800 text-sm font-medium">
+                    البريد الإلكتروني
+                </a>
+                <span class="text-gray-300">|</span>
+                <a href="tel:+201234567890" 
+                   class="text-blue-600 hover:text-blue-800 text-sm font-medium">
+                    الهاتف
+                </a>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="mt-6 text-xs text-gray-400">
+            <p>WaSys &copy; 2024 - جميع الحقوق محفوظة</p>
+        </div>
+    </div>
+
+    <script>
+        // Get error code from URL or use default
+        function getErrorCode() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const pathSegments = window.location.pathname.split('/');
+            
+            // Try to get error code from URL parameters
+            if (urlParams.get('code')) {
+                return urlParams.get('code');
+            }
+            
+            // Try to get from path (like /error/404)
+            if (pathSegments.length > 2 && !isNaN(pathSegments[2])) {
+                return pathSegments[2];
+            }
+            
+            // Try to get from HTTP status
+            if (window.location.pathname.includes('404')) {
+                return '404';
+            } else if (window.location.pathname.includes('403')) {
+                return '403';
+            } else if (window.location.pathname.includes('500')) {
+                return '500';
+            }
+            
+            return '500'; // Default
+        }
+
+        // Get error message based on code
+        function getErrorMessage(code) {
+            const messages = {
+                '400': 'طلب غير صحيح. يرجى التحقق من البيانات المرسلة.',
+                '401': 'غير مخول. يرجى تسجيل الدخول أولاً.',
+                '403': 'ممنوع الوصول. ليس لديك صلاحية للوصول لهذه الصفحة.',
+                '404': 'الصفحة غير موجودة. يبدو أن الرابط خاطئ أو تم حذف الصفحة.',
+                '405': 'الطريقة غير مسموحة. يرجى المحاولة بطريقة أخرى.',
+                '429': 'تم تجاوز الحد المسموح من الطلبات. يرجى المحاولة لاحقاً.',
+                '500': 'خطأ في الخادم. حدث خطأ داخلي غير متوقع.',
+                '502': 'خطأ في البوابة. الخادم غير متاح مؤقتاً.',
+                '503': 'الخدمة غير متاحة. الموقع قيد الصيانة.',
+                '504': 'انتهت مهلة البوابة. اتصال الخادم بطيء جداً.'
+            };
+            
+            return messages[code] || 'حدث خطأ غير متوقع. يرجى المحاولة مرة أخرى.';
+        }
+
+        // Update error information
+        function updateErrorInfo() {
+            const errorCode = getErrorCode();
+            const errorMessage = getErrorMessage(errorCode);
+            
+            document.getElementById('errorCode').textContent = errorCode;
+            document.querySelector('p.text-gray-600').textContent = errorMessage;
+            
+            // Update page title
+            document.title = `خطأ ${errorCode} - WaSys`;
+        }
+
+        // Navigation functions
+        function goHome() {
+            window.location.href = '/';
+        }
+
+        function goBack() {
+            if (window.history.length > 1) {
+                window.history.back();
+            } else {
+                goHome();
+            }
+        }
+
+        function reloadPage() {
+            // If we're on the error page, go to the original page
+            const urlParams = new URLSearchParams(window.location.search);
+            const originalUrl = urlParams.get('url');
+            
+            if (originalUrl) {
+                window.location.href = originalUrl;
+            } else {
+                window.location.reload();
+            }
+        }
+
+        // Auto-redirect after 30 seconds
+        let countdown = 30;
+        function updateCountdown() {
+            const countdownElement = document.getElementById('countdown');
+            if (countdownElement) {
+                countdownElement.textContent = countdown;
+                if (countdown <= 0) {
+                    goHome();
+                } else {
+                    countdown--;
+                    setTimeout(updateCountdown, 1000);
+                }
+            }
+        }
+
+        // Add countdown message
+        function addCountdown() {
+            const errorCode = getErrorCode();
+            if (errorCode === '404' || errorCode === '500') {
+                const countdownDiv = document.createElement('div');
+                countdownDiv.className = 'mt-4 text-sm text-gray-500';
+                countdownDiv.innerHTML = `سيتم توجيهك للصفحة الرئيسية خلال <span id="countdown">${countdown}</span> ثانية`;
+                
+                const actionButtons = document.querySelector('.space-y-3');
+                actionButtons.parentNode.insertBefore(countdownDiv, actionButtons.nextSibling);
+                
+                updateCountdown();
+            }
+        }
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            updateErrorInfo();
+            addCountdown();
+            
+            // Add keyboard shortcuts
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'h' || e.key === 'H') {
+                    goHome();
+                } else if (e.key === 'b' || e.key === 'B') {
+                    goBack();
+                } else if (e.key === 'r' || e.key === 'R') {
+                    reloadPage();
+                } else if (e.key === 'Escape') {
+                    goHome();
+                }
+            });
+        });
+
+        // Add some console information for developers
+        console.log('%c🚨 WaSys Error Page', 'color: #e74c3c; font-size: 16px; font-weight: bold;');
+        console.log('Error Code:', getErrorCode());
+        console.log('Current URL:', window.location.href);
+        console.log('Referrer:', document.referrer);
+        console.log('User Agent:', navigator.userAgent);
+        console.log('Timestamp:', new Date().toISOString());
+    </script>
+</body>
+</html>

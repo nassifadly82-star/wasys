@@ -1,0 +1,117 @@
+{
+  "name": "wasys-whatsapp-client",
+  "version": "1.0.0",
+  "description": "WhatsApp Web client for WaSys - Advanced WhatsApp marketing management system",
+  "main": "whatsapp-client.js",
+  "private": true,
+  "author": "WaSys Development Team",
+  "license": "MIT",
+  "keywords": [
+    "whatsapp",
+    "whatsapp-web",
+    "automation",
+    "marketing",
+    "nodejs",
+    "wasys"
+  ],
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=8.0.0"
+  },
+  "scripts": {
+    "start": "node whatsapp-client.js",
+    "dev": "nodemon whatsapp-client.js",
+    "test": "node test-connection.js",
+    "install-deps": "npm install",
+    "clean": "rm -rf node_modules package-lock.json && npm install",
+    "setup": "node setup.js",
+    "health": "node health-check.js",
+    "backup-session": "node backup-session.js",
+    "restore-session": "node restore-session.js",
+    "logs": "tail -f ../logs/whatsapp.log",
+    "monitor": "node monitor.js"
+  },
+  "dependencies": {
+    "whatsapp-web.js": "^1.23.0",
+    "qrcode": "^1.5.3",
+    "qrcode-terminal": "^0.12.0",
+    "fs-extra": "^11.1.1",
+    "path": "^0.12.7",
+    "mime-types": "^2.1.35",
+    "sharp": "^0.32.6",
+    "ffmpeg-static": "^5.2.0",
+    "node-cron": "^3.0.3",
+    "winston": "^3.11.0",
+    "moment": "^2.29.4",
+    "lodash": "^4.17.21",
+    "axios": "^1.5.0",
+    "dotenv": "^16.3.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1",
+    "eslint": "^8.50.0",
+    "prettier": "^3.0.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/wasys/whatsapp-client.git"
+  },
+  "bugs": {
+    "url": "https://github.com/wasys/whatsapp-client/issues"
+  },
+  "homepage": "https://github.com/wasys/whatsapp-client#readme",
+  "config": {
+    "session_path": "../sessions/whatsapp/",
+    "log_level": "info",
+    "auto_restart": true,
+    "max_retries": 3,
+    "retry_delay": 5000,
+    "health_check_interval": 30000,
+    "cleanup_interval": 3600000,
+    "backup_interval": 86400000
+  },
+  "wasys": {
+    "version": "1.0.0",
+    "api_version": "1.0",
+    "supported_features": [
+      "text_messages",
+      "media_messages",
+      "group_messages",
+      "status_updates",
+      "contact_management",
+      "bulk_messaging",
+      "scheduled_messaging",
+      "message_tracking",
+      "delivery_reports",
+      "read_receipts",
+      "typing_indicators",
+      "presence_updates"
+    ],
+    "limits": {
+      "max_message_length": 4096,
+      "max_file_size": "64MB",
+      "max_bulk_size": 1000,
+      "rate_limit_per_minute": 30,
+      "rate_limit_per_hour": 1000
+    },
+    "supported_media_types": {
+      "images": ["jpg", "jpeg", "png", "gif", "webp"],
+      "documents": ["pdf", "doc", "docx", "xls", "xlsx", "ppt", "pptx", "txt"],
+      "audio": ["mp3", "wav", "ogg", "aac", "m4a", "opus"],
+      "video": ["mp4", "avi", "mov", "mkv", "webm", "3gp"]
+    },
+    "configuration": {
+      "puppeteer_options": {
+        "headless": true,
+        "disable_web_security": true,
+        "no_sandbox": true,
+        "disable_features": "VizDisplayCompositor"
+      },
+      "session_options": {
+        "auto_save": true,
+        "backup_enabled": true,
+        "encryption_enabled": false
+      }
+    }
+  }
+}
